@@ -1,58 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sobre o Projeto
 
-## About Laravel
+O SansCompany é uma plataforma projetada para centralizar a operação comercial de uma loja de roupas, unindo o controle administrativo interno (ERP) com uma experiência de compra online (E-commerce) para o consumidor final.
+O sistema resolve o fluxo completo de ponta a ponta: desde o cadastro dinâmico do catálogo e controle de estoque pela equipe interna até o pedido autônomo do cliente na vitrine, notificando os vendedores para baixa de estoque e despacho.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Arquitetura e Níveis de Acesso (RBAC)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+A aplicação foi estruturada com separação clara de responsabilidades e hierarquia de permissões:
+• Administrador (Acesso Total): Controle completo sobre configurações do sistema, relatórios, gestão financeira, usuários, categorias e catálogo.
+• Gerente (Acesso Total): Gestão operacional completa da loja, acompanhamento de métricas nos dashboards, administração de vendedores e controle de estoque.
+• Vendedor (Operacional): Acesso restrito ao registro de vendas presenciais, consulta de estoque e processamento/despacho de pedidos vindos da loja virtual.
+• Cliente (Vitrine / E-commerce): Ambiente isolado e focado na experiência de compra, exibindo apenas o catálogo de produtos, carrinho de compras e checkout.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Status do Desenvolvimento (Roadmap)
 
-## Learning Laravel
+O projeto encontra-se em desenvolvimento ativo. Abaixo está o status atual das entregas:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Concluído / Em funcionamento
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+• Estrutura Base & Banco de Dados: Arquitetura MVC configurada em Laravel com modelagem relacional em MySQL.
+• Gestão Dinâmica de Catálogo: Cadastro de itens e peças de vestuário com criação dinâmica de categorias personalizadas pelo próprio usuário.
+• Interface Responsiva: Telas construídas com Blade Templates e estilizadas com Tailwind CSS.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Em Desenvolvimento (Próximas Etapas)
 
-## Agentic Development
+• Autenticação Social: Login integrado via conta Google (OAuth / Laravel Socialite) e controle de sessões por nível de acesso.
+• Dashboards Dinâmicos: Painéis gerenciais com indicadores de vendas, faturamento e giro de estoque em tempo real.
+• Gestão de Equipe: Módulo completo para cadastro e atribuição de permissões de vendedores e gerentes.
+• Fluxo de E-commerce & Pagamentos: Vitrine pública para clientes, carrinho de compras, integração com gateway de pagamento e sistema de notificação automática para baixa de estoque e envio pelo vendedor.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Tecnologias Utilizadas
 
-```bash
-composer require laravel/boost --dev
+• Back-end: PHP 8.2+ & Framework Laravel
+• Front-end: Blade Templates, Tailwind CSS & JavaScript (compilado com Vite)
+• Banco de Dados: MySQL
+• Ambiente & Ferramentas: Composer, NPM, Docker (compose.yaml) e Git
 
-php artisan boost:install
-```
+Como Executar o Projeto Localmente
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Atualmente o projeto roda em ambiente local (localhost). Siga os passos abaixo para testar na sua máquina:
 
-## Contributing
+Pré-requisitos
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+• PHP >= 8.2
+• Composer
+• Node.js & NPM
+• Servidor MySQL ativo
 
-## Code of Conduct
+Passo a passo
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. Clone o repositório e acesse a pasta:bash
+git clone https://github.com
+cd sanscompany
+Use code with caution.
 
-## Security Vulnerabilities
+2. Instale as dependências do back-end e front-end:bash
+composer install
+npm install
+Use code with caution.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+3. Configure o ambiente e o banco MySQL:bash
+cp .env.example .env
+php artisan key:generate
+Use code with caution.
+Abra o arquivo .env e preencha as credenciais do seu banco MySQL (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
 
-## License
+4. Execute as migrations para criar as tabelas:bash
+php artisan migrate
+Use code with caution.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5. Inicie o servidor Laravel e o Vite:bash
+php artisan serve
+Use code with caution.
+Em outro terminal, execute:bash
+npm run dev
+Use code with caution.
+
+6. Acesse no navegador:
+Abra http://localhost:8000
+
+Autor
+
+Desenvolvido por Gabriel Marques

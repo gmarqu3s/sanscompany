@@ -1,22 +1,25 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
+    use Illuminate\Support\Facades\Route;
+    use Illuminate\Http\Request;
 
-// use Illuminate\Support\Facades\Route;
+    Route::get('/', function () {
+        return view('welcome.index');
+    })->name('home');;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+    Route::get('/admin', function () {
+        return view('admin.dashboard');
+    })->name('admin.dashboard');
 
-// Rota para carregar o seu formulário visual (acessando via localhost:8080/)
-Route::get('/', function () {
-    return view('cadastro_estoque');
-});
+    Route::get('/cadastro_itens', function () {
+        return view('cadastro_itens.index'); 
+    })->name('itens.create');
 
-// Rota que o formulário está procurando ao clicar em "Cadastrar Peça ⚡"
-Route::post('/produtos', function (Request $request) {
-    // 'dd' significa Dump and Die: ele vai parar a execução e mostrar 
-    // na tela tudo o que veio do formulário (nome, preço, tamanhos, etc.)
-    dd($request->all());
-})->name('products.store');
+    // // Rotas de Vendedores
+    // Route::get('/vendedores/create', function () {
+    //     return view('vendedores.create');
+    // })->name('vendedores.create');
+
+    // Route::get('/vendedores', function () {
+    //     return view('vendedores.index');
+    // })->name('vendedores.index');

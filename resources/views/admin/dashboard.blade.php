@@ -1,14 +1,6 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sans Company - Painel da Loja</title>
-    <!-- Tailwind CSS para estilização rápida e moderna -->
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-50 font-sans antialiased text-slate-800">
+@extends('components.layouts.app')
 
+@section('content')
     <div class="min-h-screen flex">
         <!-- Sidebar de Navegação -->
         <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col">
@@ -62,6 +54,4 @@
             </main>
         </div>
     </div>
-
-</body>
-</html>
+@endsection
